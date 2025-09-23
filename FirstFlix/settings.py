@@ -24,7 +24,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 TOKEN_CSRF = os.getenv('TOKEN_CSRF')
 if TOKEN_CSRF:
     SECRET_KEY = TOKEN_CSRF
-    CSRF_TRUSTED_ORIGINS = ['https://https://firstflix-production.up.railway.app']
+    CSRF_TRUSTED_ORIGINS = ['https://firstflix-production.up.railway.app']
 else:
     SECRET_KEY = 'django-insecure-3ho^ub-nxoq-jr1zu=-)pkzja_65av4^p1x7g6!7(qy_g0xh&-'
 
