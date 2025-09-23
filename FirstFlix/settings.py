@@ -29,7 +29,7 @@ else:
     SECRET_KEY = 'django-insecure-3ho^ub-nxoq-jr1zu=-)pkzja_65av4^p1x7g6!7(qy_g0xh&-'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ['firstflix-production.up.railway.app', 'localhost', '127.0.0.1']
 
