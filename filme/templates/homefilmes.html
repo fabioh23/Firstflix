@@ -194,7 +194,7 @@ h1 {
                 <div class="wrapper">
                   <section id="section1visto" class="flex flex-nowrap items-center justify-center space-x-8">
                     <a href="#section2visto" class="arrow__btn text-6xl page"><ion-icon name="caret-back-outline" class="text-2xl text-white"></ion-icon></a>
-                      {% for filme in request.user.filmes_usuario.all %}
+                      {% for filme in request.user.filmes_vistos.all %}
                       {% if forloop.counter < 5 %}
                       <div class="item h-64 w-1/4 m-4">
                           <a href="{% url 'filme:detalhesfilmes' filme.pk %}">
@@ -205,10 +205,10 @@ h1 {
                       {% endfor %}
                         <a href="#section2visto" class="arrow__btn text-6xl"><ion-icon name="caret-forward-outline" class="text-2xl text-white"></ion-icon></a>
                   </section>
-                    {% if request.user.filmes_usuario.all|length > 4 %}
+                    {% if request.user.filmes_vistos.all|length > 4 %}
                     <section id="section2visto" class="flex flex-nowrap items-center justify-center">
                         <a href="#section1visto" class="arrow__btn text-6xl"><ion-icon name="caret-back-outline" class="text-2xl text-white"></ion-icon></a>
-                            {% for filme in request.user.filmes_usuario.all%}
+                            {% for filme in request.user.filmes_vistos.all%}
                             {% if forloop.counter > 4 %}
                             <div class="item h-64 w-1/4 m-4">
                               <a href="{% url 'filme:detalhesfilmes' filme.pk %}">

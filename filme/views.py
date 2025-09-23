@@ -42,7 +42,7 @@ class DetalhesFilmes(LoginRequiredMixin, DetailView):
         filme.visualizacao += 1
         filme.save()
         usuario = request.user
-        usuario.filmes_usuario.add(filme)
+        usuario.filmes_vistos.add(filme)
         return super().get(request, *args, **kwargs)
 
 
