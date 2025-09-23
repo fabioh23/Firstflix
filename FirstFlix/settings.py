@@ -29,7 +29,7 @@ else:
     SECRET_KEY = 'django-insecure-3ho^ub-nxoq-jr1zu=-)pkzja_65av4^p1x7g6!7(qy_g0xh&-'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ['firstflix-production.up.railway.app', 'localhost', '127.0.0.1']
 
@@ -87,19 +87,19 @@ WSGI_APPLICATION = 'FirstFlix.wsgi.application'
 
 
 import dj_database_url
-
-DATABASE_URL = 'postgresql://postgres:IslwzMhmTEsQMzKrXrmlnLJglFwaeCRv@postgres.railway.internal:5432/railway'
-if DATABASE_URL:
-    DATABASES = {
-        'default': dj_database_url.config(default=DATABASE_URL, conn_max_age=1800)
-    }
-else:
-    DATABASES = {
+DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
             'NAME': BASE_DIR / 'db.sqlite3',
         }
     }
+
+DATABASE_URL = os.getenv('DATABASE_URL')
+if DATABASE_URL:
+    DATABASES = {
+        'default': dj_database_url.config(default=DATABASE_URL, conn_max_age=1800)
+    }
+
 
 
 
