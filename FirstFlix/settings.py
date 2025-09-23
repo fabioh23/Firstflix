@@ -29,7 +29,7 @@ else:
     SECRET_KEY = 'django-insecure-3ho^ub-nxoq-jr1zu=-)pkzja_65av4^p1x7g6!7(qy_g0xh&-'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ['firstflix-production.up.railway.app', 'localhost', '127.0.0.1']
 
@@ -93,7 +93,6 @@ DATABASES = {
 
 import dj_database_url
 
-
 DATABASE_URL = os.getenv('DATABASE_URL')
 if DATABASE_URL:
     DATABASES = {
@@ -134,15 +133,15 @@ USE_TZ = True
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
-from pathlib import Path
-#
-STATIC_URL = 'static/'
 
-STATIC_ROOT = BASE_DIR / 'staticfiles'
-# BASE_DIR = Path(__file__).resolve().parent.parent
 #
 # STATIC_URL = 'static/'
-# STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+#
+# STATIC_ROOT = BASE_DIR / 'staticfiles'
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+STATIC_URL = 'static/'
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 
 STATICFILES_DIRS = [
